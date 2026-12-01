@@ -1,0 +1,317 @@
+/* ============================================================
+   AYUSHVERSE — Motion layer
+   Loader, hero cinema, reveals, microinteractions.
+   All content stays visible when JS or motion is unavailable.
+   ============================================================ */
+
+/* ============================================================
+   Keyframes
+   ============================================================ */
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 12px rgba(255, 32, 56, 0.8); }
+  50% { opacity: 0.45; box-shadow: 0 0 4px rgba(255, 32, 56, 0.35); }
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes loader-letter {
+  from { transform: translateY(115%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes loader-wipe {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-100%); }
+}
+
+@keyframes loader-glitch {
+  0% { transform: translate(0, 0); filter: none; }
+  25% { transform: translate(-5px, 0); filter: hue-rotate(20deg); }
+  50% { transform: translate(4px, 0); filter: none; }
+  75% { transform: translate(-2px, 0); filter: contrast(1.3); }
+  100% { transform: translate(0, 0); filter: none; }
+}
+
+@keyframes loader-column {
+  0% { transform: translateY(102%); }
+  40% { transform: translateY(0); }
+  100% { transform: translateY(-102%); }
+}
+
+@keyframes skeleton-shift {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@keyframes repo-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes scan-sweep {
+  from { background-position: 0 -42vh; }
+  to { background-position: 0 110vh; }
+}
+
+@keyframes hud-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hud-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes portrait-scan {
+  0% { top: 2%; opacity: 0; }
+  12% { opacity: 0.8; }
+  88% { opacity: 0.6; }
+  100% { top: 98%; opacity: 0; }
+}
+
+@keyframes scroll-line {
+  0% { transform: translateX(-102%); }
+  45% { transform: translateX(0); }
+  100% { transform: translateX(102%); }
+}
+
+@keyframes line-dash {
+  to { stroke-dashoffset: -36; }
+}
+
+@keyframes hero-line-in {
+  from { transform: translateY(112%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes hero-fade {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-2%, 1%); }
+  40% { transform: translate(1%, -2%); }
+  60% { transform: translate(-1%, 2%); }
+  80% { transform: translate(2%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ============================================================
+   Ambient loops
+   ============================================================ */
+.status-dot { animation: status-pulse 2.8s ease-in-out infinite; }
+.hud-rotate { animation: hud-spin 64s linear infinite; }
+.hud-rotate-reverse { animation: hud-spin-reverse 44s linear infinite; }
+.hero-scanline { animation: scan-sweep 9s linear infinite; }
+.portrait__scan { animation: portrait-scan 7.5s var(--ease-in-out) infinite; }
+.scroll-cue__line i { animation: scroll-line 2.8s var(--ease-in-out) infinite; }
+.field-lines line { animation: line-dash 2.4s linear infinite; }
+.grain { animation: grain-shift 0.8s steps(5, end) infinite; }
+
+/* ============================================================
+   Loader state
+   ============================================================ */
+.loader__panels i { will-change: transform; }
+.loader.is-leaving { will-change: transform; }
+.loader.is-done { display: none; }
+html.fallback .loader { display: none !important; }
+
+/* ============================================================
+   Hero entrance
+   ============================================================ */
+.js .hero-line__inner { transform: translateY(112%); }
+html.is-ready .hero-line__inner {
+  animation: hero-line-in 1.15s var(--ease) both;
+}
+html.is-ready .hero-line:nth-child(1) .hero-line__inner { animation-delay: 0.05s; }
+html.is-ready .hero-line:nth-child(2) .hero-line__inner { animation-delay: 0.16s; }
+html.is-ready .hero-line:nth-child(3) .hero-line__inner { animation-delay: 0.27s; }
+
+.js [data-hero] { opacity: 0; transform: translateY(22px); }
+html.is-ready [data-hero] {
+  animation: hero-fade 1s var(--ease) both;
+  animation-delay: calc(0.34s + var(--d, 0) * 0.085s);
+}
+
+/* ============================================================
+   Scroll reveals — IntersectionObserver adds .is-in
+   ============================================================ */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(3px);
+  transition:
+    opacity 0.95s var(--ease),
+    transform 0.95s var(--ease),
+    filter 0.95s var(--ease);
+  will-change: opacity, transform;
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.js [data-stagger] > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
+  transition-delay: calc(var(--i, 0) * 70ms);
+  will-change: opacity, transform;
+}
+.js [data-stagger] > *.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Word-mask headings */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.word__inner {
+  display: inline-block;
+  transform: translateY(118%);
+  transition: transform 1s var(--ease);
+  transition-delay: calc(var(--wi, 0) * 42ms);
+  will-change: transform;
+}
+[data-split].is-in .word__inner,
+html.fallback [data-split] .word__inner {
+  transform: none;
+}
+[data-split] em .word__inner {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+/* Section titles already revealed on load */
+.is-in { --reveal-done: 1; }
+
+/* ============================================================
+   Microinteractions
+   ============================================================ */
+.cursor.is-link .cursor__ring {
+  width: 48px;
+  height: 48px;
+  border-color: rgba(240, 242, 246, 0.78);
+  background: rgba(255, 255, 255, 0.035);
+}
+.cursor.is-link .cursor__label { opacity: 0; }
+
+.btn,
+.header-cta,
+.contact-cta,
+.email-link,
+.project-cover,
+.cert-media,
+.text-link,
+.footer-links a,
+.hero-socials a { position: relative; }
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid transparent;
+  pointer-events: none;
+  transition: border-color 0.3s ease;
+}
+
+.project-title .icon,
+.contact-cta .icon,
+.btn .icon { will-change: transform; }
+
+.cert-media__hover { transform: translateY(3px); }
+.cert-card:hover .cert-media__hover { transform: none; }
+
+.filter-btn,
+.arsenal-tab,
+.tech-node { -webkit-tap-highlight-color: transparent; }
+
+/* Dialogs */
+dialog[open] .project-dialog__inner,
+dialog[open] .cert-dialog__inner {
+  animation: dialog-in 0.65s var(--ease) both;
+}
+dialog[open]::backdrop { animation: backdrop-in 0.4s ease both; }
+
+/* ============================================================
+   Fallbacks
+   ============================================================ */
+html.fallback .hero-line__inner,
+html.fallback [data-hero] {
+  transform: none !important;
+  opacity: 1 !important;
+  animation: none !important;
+  filter: none !important;
+}
+html.fallback [data-reveal],
+html.fallback [data-stagger] > * {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+html.fallback .loader { display: none !important; }
+html.fallback body { overflow: auto !important; }
+
+/* ============================================================
+   Reduced motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grain { display: none; }
+  .hero-scanline,
+  .hero-hud,
+  .portrait__scan,
+  .scroll-cue__line i { animation: none !important; }
+  .js .hero-line__inner { transform: none !important; }
+  .js [data-hero] { opacity: 1 !important; transform: none !important; }
+  .js [data-reveal],
+  .js [data-stagger] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .word__inner { transform: none !important; }
+  .project-card,
+  .cert-card,
+  .contact-card { transform: none !important; }
+  .ticker__track { animation: none !important; }
+}

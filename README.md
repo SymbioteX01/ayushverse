@@ -1,58 +1,99 @@
-# Ayush Navale — Developer Portfolio
+# AYUSHVERSE — The Next Evolution
 
-A static, dark neon portfolio for Ayush Amol Navale (B.Tech IT, AI Track, MIT Academy of Engineering, Pune).
-Built with plain HTML5, CSS3 and vanilla JavaScript. No framework, no build step, no backend.
+The personal portfolio of **Ayush Amol Navale**, an Information Technology student at MIT Academy of Engineering (MITAOE), Pune, on the Artificial Intelligence track.
 
-## Technologies
-- HTML5 (semantic landmarks, skip link, ARIA for menu and accordion)
-- CSS3 (custom properties, grid, clip-path card shapes, keyframes)
-- Vanilla JavaScript ES6+ (IntersectionObserver reveals, GitHub public API with fallback)
-- Google Fonts: Barlow Condensed + Space Grotesk (system fallbacks included)
-- Third-party at runtime: GitHub REST API (public data) and `ghchart.rshah.org` (contribution graph image). Both fail gracefully.
+A cinematic, single-page site built with plain HTML, CSS and JavaScript. No framework, no build step, no backend. Every project, certificate, date and link shown on the page comes from the portfolio's real material.
 
-GSAP, Lenis and Lucide were deliberately not used: the same motion is done with CSS + IntersectionObserver, and icons are inline SVG.
+**Live site:** [symbiotex01.github.io/ayushverse](https://symbiotex01.github.io/ayushverse/)
 
-## Folder structure
-```
-ayush-portfolio/
-├── index.html
-├── README.md
-├── .gitignore
-├── css/   style.css · animations.css · responsive.css
-├── js/    main.js · animations.js · interactions.js
+---
+
+## Design
+
+- Pure black, metallic silver, white highlights and deep crimson.
+- Archivo for editorial sans-serif type, Instrument Serif for italic accents, JetBrains Mono for interface labels.
+- A loader, kinetic hero, canvas particle constellation, custom cursor, magnetic controls, scroll reveals, a pinned horizontal project archive, an interactive technical arsenal, a scroll-aware timeline, certificate filters and a native dialog lightbox.
+- Desktop, laptop, tablet and phone layouts. No horizontal page overflow.
+- Motion is progressive: `prefers-reduced-motion` disables pinning, parallax, particles and reveal transitions. Content is fully visible without JavaScript.
+
+## Stack
+
+- HTML5 with semantic landmarks, skip link and accessible controls.
+- CSS custom properties, Grid, Flexbox, `clamp()`, scroll snap and native `<dialog>`.
+- Vanilla JavaScript modules loaded in order; no bundler or package install.
+- [GSAP 3.13.0](https://gsap.com/) and ScrollTrigger, vendored in `vendor/` for the pinned project rail and subtle hero parallax.
+- Canvas 2D for the hero particle network.
+- IntersectionObserver for reveals, plus a fallback that shows all content immediately.
+- Google Fonts with local fallbacks.
+
+## Structure
+
+```text
+ayushverse/
+├── index.html               # All page content, dialogs and inline SVG symbols
+├── css/
+│   ├── core.css             # Tokens, reset, loader, navigation, buttons, dialogs
+│   ├── sections.css         # Section layouts, project cards, arsenal, certificates, footer
+│   ├── motion.css           # Keyframes, split-text reveals, microinteractions, reduced motion
+│   └── responsive.css       # Breakpoints, mobile menu, compact layouts, print styles
+├── js/
+│   ├── config.js            # Real profile and project data; pending-link policy
+│   ├── core.js              # Loader lifecycle, navigation, menu focus trap, clock
+│   ├── motion.js            # Split headings, reveals, timeline, GSAP pinned archive
+│   ├── cursor.js            # Custom cursor and magnetic interactions
+│   ├── particles.js         # Hero canvas constellation
+│   ├── components.js        # Arsenal, project/certificate dialogs, filters, copy, sound
+│   └── github.js            # GitHub API, cache, repository cards, contribution graph
+├── vendor/                  # GSAP and ScrollTrigger
 └── assets/
-    ├── images/         ayush.jpg (original) · ayush-480.jpg · ayush-875.jpg (web versions)
-    ├── certificates/   13 certificate PDFs + thumbs/ (preview images)
-    ├── documents/      datathon.pdf
-    ├── projects/       campus-compass.html (working demo)
-    └── icons/ videos/ fonts/
+    ├── images/              # Portrait, optimized variants and Open Graph cover
+    ├── certificates/        # 14 certificate PDFs and preview thumbnails
+    ├── documents/           # Datathon record
+    ├── projects/            # Campus Compass working browser demo
+    └── icons/               # Favicon
 ```
 
-## Content migrated from the earlier portfolio
-Content came from `AyushNavaleMIT/portfolio` (read only, nothing in that repo was changed).
-- Photo, 13 certificate PDFs and the Datathon PDF are byte-identical copies. The two Python Essentials files were renamed because their original filenames contained an email address.
-- `thumbs/` and `ayush-480/875.jpg` are derived preview images; the PDFs themselves are untouched.
-- `assets/projects/campus-compass.html` is the old Campus Compass page; only its "Home" link was changed to point back here.
-- Deliberately not migrated: the old contact form (it never sent anything), phone number, "Oracle/NASSCOM certified" claims (no certificate on file), "60+ hours" and the year-of-study text, which was out of date.
+## Content and honesty rules
 
-## Adding your real links
-Open `js/main.js` and fill in the `CONFIG` object at the top: `email`, `linkedin`, each project's `github`, `demo` and `stack`, 
-Empty values stay as visibly labelled "coming soon" slots; filled values automatically become working links.
-Replace the "Date to be added" entries in the timeline (`index.html`, section `#journey`) once you have accurate dates.
+- The page contains **six project files** and **fourteen certificate records**.
+- Project links only become live when a real destination exists. Unpublished repositories and demos are visibly marked **pending** rather than pointed at placeholder URLs.
+- No LinkedIn URL is invented; contact uses the real email address, GitHub profile and Pune/MITAOE location.
+- GitHub numbers and repositories are read from the public GitHub API. If the request fails, the interface says so and falls back to a direct profile link.
+- The contribution chart is loaded from `ghchart.rshah.org`; if it is unavailable, the graph is hidden and the GitHub profile remains accessible.
 
 ## Run locally
-Open `index.html` in a browser, or serve the folder:
+
+Serve the folder over HTTP so the GitHub API and fonts behave normally:
+
+```bash
+python -m http.server 8000
+# then open http://localhost:8000
 ```
-python3 -m http.server 8000   # then visit http://localhost:8000
-```
+
+Opening `index.html` directly also works, though the GitHub API may be rate-limited or blocked depending on the browser.
 
 ## Deploy with GitHub Pages
-1. Create a repository named `ayush-portfolio` and push these files to the repository root.
-2. In the repo go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
-4. The site will be live at `https://<your-username>.github.io/ayush-portfolio/` after a minute or two.
 
-All asset paths are relative, so it works under the sub-path.
+The repository is already configured for GitHub Pages from the `main` branch root:
 
-## Placeholders still to fill
-LinkedIn, repository/demo links for Campus Club Hub, NetPulse, NetSage AI and HypoGuard AI, their tech stacks, documents for the Cisco AICTE internship and JavaScript Essentials, the JavaScript Essentials date, and an Open Graph preview image.
+1. Push the files to `main`.
+2. In **Settings → Pages**, choose **Deploy from a branch**.
+3. Select `main` and `/ (root)`.
+4. The site publishes at `https://symbiotex01.github.io/ayushverse/`.
+
+All asset paths are relative, so the site works from the repository sub-path. A `.nojekyll` file is included so Pages serves the files as-is.
+
+## Accessibility and resilience
+
+- Skip link, semantic section headings, visible focus states and keyboard-operable tabs, dialogs, filters and project rail.
+- The mobile menu traps focus, closes on `Escape`, restores focus on close and releases focus when resized to desktop.
+- Project and certificate dialogs use native `<dialog>` with labelled close controls.
+- The project rail can be scrolled natively with touch, trackpad or keyboard arrows; the pinned desktop version falls back to native scrolling when motion is reduced or GSAP is unavailable.
+- The loader has timed safety unlocks so a slow network cannot trap the page.
+- Sound is off by default and opt-in; the preference is stored locally.
+
+## Credits
+
+- GSAP and ScrollTrigger: GreenSock, standard no-charge license.
+- Fonts: Archivo, Instrument Serif and JetBrains Mono via Google Fonts.
+- All personal content, project records and certificate documents belong to Ayush Amol Navale.
